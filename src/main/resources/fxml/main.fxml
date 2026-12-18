@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.coinkeeper.controller.MainController" styleClass="root-bg">
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="230" minWidth="200" spacing="2"/>
+    </left>
+    <center>
+        <StackPane fx:id="content" styleClass="content-area"/>
+    </center>
+</BorderPane>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.coinkeeper.controller.RegisterController" styleClass="root-bg">
+    <VBox styleClass="auth-card" maxWidth="400" maxHeight="-Infinity" spacing="10">
+        <Label text="Регистрация" styleClass="brand"/>
+        <Label text="Имя"/>
+        <TextField fx:id="nameField" promptText="Как к вам обращаться"/>
+        <Label text="Email"/>
+        <TextField fx:id="emailField" promptText="name@example.com"/>
+        <Label text="Пароль (не менее 8 символов, буквы и цифры)"/>
+        <PasswordField fx:id="passwordField"/>
+        <Label text="Повторите пароль"/>
+        <PasswordField fx:id="confirmField"/>
+        <Label text="Основная валюта"/>
+        <ComboBox fx:id="currencyBox" maxWidth="Infinity"/>
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        <Button fx:id="registerButton" text="Зарегистрироваться" styleClass="btn-primary" maxWidth="Infinity"
+                defaultButton="true" onAction="#onRegister"/>
+        <Button text="Уже есть аккаунт" styleClass="btn-ghost" maxWidth="Infinity" onAction="#onBack"/>
+    </VBox>
+</StackPane>

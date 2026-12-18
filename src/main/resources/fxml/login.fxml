@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.coinkeeper.controller.LoginController" styleClass="root-bg">
+    <VBox styleClass="auth-card" maxWidth="400" maxHeight="-Infinity" spacing="12">
+        <Label text="COINKEEPER" styleClass="brand"/>
+        <Label text="Личные финансы под контролем" styleClass="muted"/>
+        <Label text="Email"/>
+        <TextField fx:id="emailField" promptText="name@example.com"/>
+        <Label text="Пароль"/>
+        <PasswordField fx:id="passwordField" promptText="Пароль" onAction="#onLogin"/>
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        <Button fx:id="loginButton" text="Войти" styleClass="btn-primary" maxWidth="Infinity" defaultButton="true" onAction="#onLogin"/>
+        <Button text="Создать аккаунт" styleClass="btn-ghost" maxWidth="Infinity" onAction="#onRegister"/>
+    </VBox>
+</StackPane>
