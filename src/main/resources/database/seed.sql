@@ -30,7 +30,7 @@ DECLARE
     c_salary BIGINT; c_side BIGINT;
     bud BIGINT; goal BIGINT;
 BEGIN
-    SELECT id, base_currency_code INTO uid, base FROM users WHERE email = 'Tolebi@gmail.com';
+    SELECT id, base_currency_code INTO uid, base FROM users WHERE email = 'tolebi@gmail.com';
     IF uid IS NULL THEN
         RAISE EXCEPTION 'Сначала зарегистрируйте в приложении пользователя demo@coinkeeper.local (основная валюта KZT)';
     END IF;
