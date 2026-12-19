@@ -40,7 +40,7 @@ public class GoalsController extends View {
         ScrollPane sp = new ScrollPane(list);
         sp.setFitToWidth(true);
         sp.getStyleClass().add("transparent-scroll");
-        VBox page = new VBox(12, Ui.title("Savings Goals"), Ui.toolbar(Ui.primary("+ Цель", () -> openForm(null))), sp);
+        VBox page = new VBox(12, Ui.title("Цели накопления"), Ui.toolbar(Ui.primary("+ Цель", () -> openForm(null))), sp);
         VBox.setVgrow(sp, Priority.ALWAYS);
         page.setPadding(new Insets(24));
         mount(page);

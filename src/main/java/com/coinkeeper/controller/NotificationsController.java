@@ -32,7 +32,7 @@ public class NotificationsController extends View {
         });
         VBox.setVgrow(list, Priority.ALWAYS);
         markBtn.disableProperty().bind(list.getSelectionModel().selectedItemProperty().isNull());
-        VBox page = new VBox(12, Ui.title("Notifications"),
+        VBox page = new VBox(12, Ui.title("Уведомления"),
                 Ui.toolbar(markBtn, Ui.button("Все прочитаны", this::markAll)), list);
         page.setPadding(new Insets(24));
         mount(page);

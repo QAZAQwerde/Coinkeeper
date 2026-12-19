@@ -93,7 +93,7 @@ public class TransactionsController extends View {
 
         HBox row1 = Ui.toolbar(search, from, to, Ui.spacerLabel(), Ui.primary("+ Операция", () -> openForm(null)), editBtn, deleteBtn);
         HBox row2 = Ui.toolbar(typeBox, accountBox, categoryBox, sortBox);
-        VBox page = new VBox(12, Ui.title("Transactions"), row1, row2, table);
+        VBox page = new VBox(12, Ui.title("Операции"), row1, row2, table);
         page.setPadding(new Insets(24));
         mount(page);
     }

@@ -30,7 +30,7 @@ public class CategoriesController extends View {
         var sel = table.getSelectionModel().selectedItemProperty();
         editBtn.disableProperty().bind(sel.isNull());
         deleteBtn.disableProperty().bind(sel.isNull());
-        VBox page = new VBox(12, Ui.title("Categories"),
+        VBox page = new VBox(12, Ui.title("Категории"),
                 Ui.toolbar(Ui.primary("+ Категория", () -> openForm(null)), editBtn, deleteBtn), table);
         page.setPadding(new Insets(24));
         mount(page);

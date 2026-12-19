@@ -44,7 +44,7 @@ public class RecurringController extends View {
         var sel = table.getSelectionModel().selectedItemProperty();
         toggleBtn.disableProperty().bind(sel.isNull());
         sel.addListener((o, a, b) -> toggleBtn.setText(b != null && !b.active() ? "Возобновить" : "Приостановить"));
-        VBox page = new VBox(12, Ui.title("Recurring Payments"),
+        VBox page = new VBox(12, Ui.title("Регулярные платежи"),
                 Ui.toolbar(Ui.primary("+ Правило", this::openForm), toggleBtn, Ui.spacerLabel(),
                         Ui.button("Проверить пропущенные запуски", this::runNow)),
                 table);

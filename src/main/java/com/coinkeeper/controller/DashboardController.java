@@ -84,7 +84,7 @@ public class DashboardController extends View {
         if (d.accountCount() == 0) {
             subtitle.setText("Давайте начнём: создайте первый счёт, затем добавляйте доходы и расходы.");
             body.getChildren().add(Ui.card(Ui.emptyState("Пока нет ни одного счёта",
-                    "Откройте раздел Accounts → «+ Счёт», затем добавьте операции в Transactions. "
+                    "Откройте раздел «Счета» → «+ Счёт», затем добавьте операции в разделе «Операции». "
                             + "Здесь появятся баланс, графики, бюджеты и цели.")));
             return;
         }
@@ -99,7 +99,7 @@ public class DashboardController extends View {
             body.getChildren().add(w);
         }
         if (d.unreadAlerts() > 0) {
-            Label n = new Label("Непрочитанных уведомлений: " + d.unreadAlerts() + " — раздел Notifications");
+            Label n = new Label("Непрочитанных уведомлений: " + d.unreadAlerts() + " — раздел «Уведомления»");
             n.getStyleClass().add("warning-label");
             body.getChildren().add(n);
         }
@@ -139,7 +139,7 @@ public class DashboardController extends View {
         score.getStyleClass().add("score-mid");
         Label tip = new Label(h.tips().get(0));
         tip.setWrapText(true);
-        Label more = new Label("Подробности — раздел Financial Health");
+        Label more = new Label("Подробности — раздел «Финансовое здоровье»");
         more.getStyleClass().add("muted");
         return Ui.card(Ui.section("Финансовое здоровье"), score, tip, more);
     }
@@ -148,7 +148,7 @@ public class DashboardController extends View {
         VBox card = Ui.card(Ui.section("Расходы по категориям"));
         HBox.setHgrow(card, Priority.ALWAYS);
         if (d.expensesByCategory().isEmpty()) {
-            card.getChildren().add(Ui.emptyState("Нет расходов за период", "Добавьте расход в Transactions или смените период."));
+            card.getChildren().add(Ui.emptyState("Нет расходов за период", "Добавьте расход в разделе «Операции» или смените период."));
             return card;
         }
         PieChart pie = new PieChart();
@@ -199,7 +199,7 @@ public class DashboardController extends View {
     }
 
     private VBox recentCard(DashboardData d) {
-        TableView<Transaction> table = Ui.table("Операций пока нет — добавьте первую в разделе Transactions");
+        TableView<Transaction> table = Ui.table("Операций пока нет — добавьте первую в разделе «Операции»");
         table.getColumns().add(Ui.col("Дата", 90, (Transaction t) -> Fmt.date(t.day())));
         table.getColumns().add(Ui.col("Категория", 130, (Transaction t) -> t.categoryName()));
         table.getColumns().add(Ui.col("Описание", 150, (Transaction t) -> t.description() == null ? "" : t.description()));
@@ -214,7 +214,7 @@ public class DashboardController extends View {
 
     private VBox budgetsCard(DashboardData d) {
         VBox card = Ui.card(Ui.section("Бюджеты"));
-        if (d.budgets().isEmpty()) card.getChildren().add(Ui.emptyState("Нет действующих бюджетов", "Создайте бюджет в разделе Budgets."));
+        if (d.budgets().isEmpty()) card.getChildren().add(Ui.emptyState("Нет действующих бюджетов", "Создайте бюджет в разделе «Бюджеты»."));
         for (var u : d.budgets()) {
             card.getChildren().add(Bars.row(u.budget().name(),
                     Fmt.money(u.spent(), u.budget().currency()) + " / " + Fmt.money(u.budget().amount(), u.budget().currency()),
@@ -225,7 +225,7 @@ public class DashboardController extends View {
 
     private VBox goalsCard(DashboardData d) {
         VBox card = Ui.card(Ui.section("Цели накопления"));
-        if (d.goals().isEmpty()) card.getChildren().add(Ui.emptyState("Нет активных целей", "Поставьте цель в разделе Savings Goals."));
+        if (d.goals().isEmpty()) card.getChildren().add(Ui.emptyState("Нет активных целей", "Поставьте цель в разделе «Цели накопления»."));
         for (var g : d.goals()) {
             card.getChildren().add(Bars.row(g.goal().title(),
                     Fmt.money(g.saved(), g.goal().currency()) + " / " + Fmt.money(g.goal().target(), g.goal().currency()),

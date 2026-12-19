@@ -30,7 +30,7 @@ public class AnalyticsController extends View {
         ScrollPane sp = new ScrollPane(body);
         sp.setFitToWidth(true);
         sp.getStyleClass().add("transparent-scroll");
-        VBox page = new VBox(14, Ui.title("Analytics"), period, sp);
+        VBox page = new VBox(14, Ui.title("Аналитика"), period, sp);
         VBox.setVgrow(sp, Priority.ALWAYS);
         page.setPadding(new Insets(24));
         mount(page);

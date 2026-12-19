@@ -38,7 +38,7 @@ public class BudgetsController extends View {
         ScrollPane sp = new ScrollPane(list);
         sp.setFitToWidth(true);
         sp.getStyleClass().add("transparent-scroll");
-        VBox page = new VBox(12, Ui.title("Budgets"), Ui.toolbar(Ui.primary("+ Бюджет", () -> openForm(null))), sp);
+        VBox page = new VBox(12, Ui.title("Бюджеты"), Ui.toolbar(Ui.primary("+ Бюджет", () -> openForm(null))), sp);
         VBox.setVgrow(sp, Priority.ALWAYS);
         page.setPadding(new Insets(24));
         mount(page);

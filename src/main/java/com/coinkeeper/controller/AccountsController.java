@@ -71,7 +71,7 @@ public class AccountsController extends View {
         sel.addListener((o, a, b) -> toggleBtn.setText(b != null && !b.account().active() ? "Активировать" : "Деактивировать"));
         delTransfer.disableProperty().bind(transfers.getSelectionModel().selectedItemProperty().isNull());
 
-        VBox page = new VBox(12, Ui.title("Accounts"),
+        VBox page = new VBox(12, Ui.title("Счета"),
                 Ui.toolbar(Ui.primary("+ Счёт", () -> openForm(null)), editBtn, toggleBtn, historyBtn, Ui.spacerLabel(),
                         Ui.button("⇄ Перевод между счетами", this::openTransfer, "btn-primary")),
                 table, Ui.section("Последние переводы"), transfers, Ui.toolbar(delTransfer));
